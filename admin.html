@@ -124,10 +124,11 @@ canciones, audios y celebraciones de nuestra página.
   </section>
 
   <section class="card">
-    <h2>Imagen principal</h2>
-    <p class="muted">Selecciona la fotografía o ilustración que aparecerá como imagen principal.</p>
-
-    <div id="main-image-current"></div>
+    <h2>Cola de imágenes principales</h2>
+    <p class="muted">
+      Agrega varias imágenes y asigna una fecha a cada una.
+      La página pública mostrará la imagen que corresponda al día seleccionado.
+    </p>
 
     <label for="main-image-date">Fecha en que aparecerá</label>
     <input id="main-image-date" type="date">
@@ -137,7 +138,10 @@ canciones, audios y celebraciones de nuestra página.
 
     <div id="main-image-preview" class="preview"></div>
 
-    <button id="upload-main-image">Cambiar imagen principal</button>
+    <button id="upload-main-image">Agregar imagen programada</button>
+
+    <h3>Imágenes programadas</h3>
+    <div id="main-image-current"></div>
   </section>
 
   <section class="card">
@@ -568,25 +572,61 @@ function draw() {
     specials.innerHTML = '<p class="empty">Todavía no hay celebraciones.</p>';
   }
 
-  // IMAGEN PRINCIPAL
+  // COLA DE IMÁGENES PRINCIPALES
   const main = $("main-image-current");
   main.replaceChildren();
 
-  if (data.mainImage) {
+  const mainImages = Array.isArray(data.mainImages)
+    ? data.mainImages
+    : [];
+
+  // Mostrar primero las imágenes nuevas programadas.
+  mainImages.forEach(item => {
+    if (!item || !item.url) return;
+
+    const div = document.createElement("div");
+    div.className = "item";
+
+    const image = document.createElement("img");
+    image.src = assetUrl(item.url);
+    image.alt = "Imagen principal programada";
+
+    const dateInfo = document.createElement("p");
+    dateInfo.className = "muted";
+    dateInfo.textContent = "Fecha programada: " + (item.date || "Sin fecha asignada");
+
+    div.append(image,dateInfo);
+    addDeleteButton(div,"mainImages",item.url,"Eliminar esta imagen");
+    main.appendChild(div);
+  });
+
+  // Mantener visible la imagen anterior, si existe.
+  if (
+    data.mainImage &&
+    !mainImages.some(item => item && item.url === data.mainImage)
+  ) {
+    const div = document.createElement("div");
+    div.className = "item";
+
+    const title = document.createElement("p");
+    title.className = "item-name";
+    title.textContent = "Imagen anterior";
+
     const image = document.createElement("img");
     image.src = assetUrl(data.mainImage);
-    image.alt = "Imagen principal";
-    image.className = "preview";
-    main.appendChild(image);
+    image.alt = "Imagen principal anterior";
 
     const dateInfo = document.createElement("p");
     dateInfo.className = "muted";
     dateInfo.textContent = "Fecha programada: " + (data.mainImageDate || "Sin fecha asignada");
-    main.appendChild(dateInfo);
 
-    addDeleteButton(main,"mainImage",data.mainImage,"Eliminar imagen principal");
-  } else {
-    main.textContent = "Todavía no hay imagen principal.";
+    div.append(title,image,dateInfo);
+    addDeleteButton(div,"mainImage",data.mainImage,"Eliminar imagen anterior");
+    main.appendChild(div);
+  }
+
+  if (!main.children.length) {
+    main.innerHTML = '<p class="empty">Todavía no hay imágenes programadas.</p>';
   }
 
   // CANCIONES
@@ -691,7 +731,7 @@ function fileToBase64(file) {
 }
 
 // SUBIR ARCHIVOS
-async function upload(file,kind,name="",caption="") {
+async function upload(file,kind,name="",caption="",date="") {
   if (!file) throw new Error("Selecciona un archivo.");
 
   if (file.size > 9 * 1024 * 1024) {
@@ -709,7 +749,8 @@ async function upload(file,kind,name="",caption="") {
     base64,
     kind,
     name,
-    caption
+    caption,
+    date
   });
 
   data = result.content || data;
@@ -796,13 +837,24 @@ uploadButton("upload-surprise",async () => {
 
 uploadButton("upload-main-image",async () => {
   const date = $("main-image-date").value;
-  if (!date) throw new Error("Selecciona la fecha de la imagen principal.");
+  const file = $("main-image").files[0];
 
-  await upload($("main-image").files[0],"mainImage","Imagen principal");
-  data.mainImageDate = date;
-  await saveData("Imagen principal programada correctamente ♡");
+  if (!date) throw new Error("Selecciona la fecha de la imagen principal.");
+  if (!file) throw new Error("Selecciona una imagen.");
+
+  await upload(
+    file,
+    "mainImages",
+    "Imagen principal",
+    "",
+    date
+  );
+
   $("main-image").value = "";
+  $("main-image-date").value = "";
   $("main-image-preview").replaceChildren();
+
+  status("Imagen agregada a la cola correctamente ♡");
 });
 
 // GUARDAR CARTA
