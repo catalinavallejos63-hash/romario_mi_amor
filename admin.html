@@ -1,26 +1,435 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Administrar · Romario mi amor</title>
-<style>body{margin:0;background:#100008;color:#fff;font:16px Arial;padding:22px}.wrap{max-width:780px;margin:auto}h1,h2{color:#ff9cbd}.card{background:#240011;border:1px solid #b52b60;border-radius:16px;padding:18px;margin:16px 0}input,textarea{width:100%;box-sizing:border-box;padding:11px;margin:7px 0 13px;background:#100008;color:white;border:1px solid #a52a59;border-radius:8px}textarea{min-height:90px}button{padding:11px 18px;border:1px solid #ff8bb5;border-radius:24px;background:#a9003c;color:white;cursor:pointer;margin:4px}.muted{color:#ffd0df;line-height:1.5}.hidden{display:none}.item{padding:9px;border-bottom:1px solid #643047;display:flex;justify-content:space-between;gap:10px;align-items:center}</style></head><body><div class="wrap"><h1>Mi espacio privado ♡</h1><p class="muted">Solo tú administras la página. Inicia sesión para agregar o quitar fotos, música, audios y editar la sorpresa.</p>
-<section id="login" class="card"><h2>Acceso privado</h2><label>Contraseña</label><input id="password" type="password" autocomplete="current-password"><button id="login-btn">Entrar</button><p id="login-error"></p></section>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administrar · Romario mi amor</title>
+
+<style>
+body {
+    margin: 0;
+    background: #100008;
+    color: #fff;
+    font: 16px Arial;
+    padding: 22px;
+}
+
+.wrap {
+    max-width: 780px;
+    margin: auto;
+}
+
+h1, h2 {
+    color: #ff9cbd;
+}
+
+.card {
+    background: #240011;
+    border: 1px solid #b52b60;
+    border-radius: 16px;
+    padding: 18px;
+    margin: 16px 0;
+}
+
+input, textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    margin: 7px 0 13px;
+    background: #100008;
+    color: white;
+    border: 1px solid #a52a59;
+    border-radius: 8px;
+}
+
+textarea {
+    min-height: 90px;
+}
+
+button {
+    padding: 11px 18px;
+    border: 1px solid #ff8bb5;
+    border-radius: 24px;
+    background: #a9003c;
+    color: white;
+    cursor: pointer;
+    margin: 4px;
+}
+
+.muted {
+    color: #ffd0df;
+    line-height: 1.5;
+}
+
+.hidden {
+    display: none;
+}
+
+.item {
+    padding: 9px;
+    border-bottom: 1px solid #643047;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<h1>Mi espacio privado ♡</h1>
+
+<p class="muted">
+Solo tú administras la página. Inicia sesión para agregar o quitar fotos,
+música, audios y editar la sorpresa.
+</p>
+
+<section id="login" class="card">
+    <h2>Acceso privado</h2>
+    <label>Contraseña</label>
+    <input id="password" type="password" autocomplete="current-password">
+    <button id="login-btn">Entrar</button>
+    <p id="login-error"></p>
+</section>
+
 <div id="editor" class="hidden">
-<div class="card"><h2>Audio del mensaje diario</h2><input id="voice" type="file" accept="audio/*"><button id="upload-voice">Subir mi voz</button></div>
-<div class="card"><h2>Nuestra música</h2><input id="song-name" placeholder="Nombre de la canción"><input id="song-file" type="file" accept="audio/*"><button id="add-song">Agregar canción</button><div id="songs"></div></div>
-<div class="card"><h2>Nuestros recuerdos</h2><input id="photo-caption" placeholder="Descripción (opcional)"><input id="photo-file" type="file" accept="image/*"><button id="add-photo">Agregar fotografía</button><div id="photo-list"></div></div>
-<div class="card"><h2>Sorpresa y carta</h2><textarea id="surprise"></textarea><label>Audio de la sorpresa (opcional)</label><input id="surprise-file" type="file" accept="audio/*"><button id="save-surprise">Guardar sorpresa</button></div>
-<div class="card"><button id="logout">Cerrar sesión</button><p id="status" class="muted"></p></div></div></div>
+
+    <div class="card">
+        <h2>Audio del mensaje diario</h2>
+        <input id="voice" type="file" accept="audio/*">
+        <button id="upload-voice">Subir mi voz</button>
+    </div>
+
+    <div class="card">
+        <h2>Nuestra música</h2>
+        <input id="song-name" placeholder="Nombre de la canción">
+        <input id="song-file" type="file" accept="audio/*">
+        <button id="add-song">Agregar canción</button>
+        <div id="songs"></div>
+    </div>
+
+    <div class="card">
+        <h2>Nuestros recuerdos</h2>
+        <input id="photo-caption" placeholder="Descripción (opcional)">
+        <input id="photo-file" type="file" accept="image/*">
+        <button id="add-photo">Agregar fotografía</button>
+        <div id="photo-list"></div>
+    </div>
+
+    <div class="card">
+        <h2>Sorpresa y carta</h2>
+        <textarea id="surprise"></textarea>
+        <label>Audio de la sorpresa (opcional)</label>
+        <input id="surprise-file" type="file" accept="audio/*">
+        <button id="save-surprise">Guardar sorpresa</button>
+    </div>
+
+    <div class="card">
+        <button id="logout">Cerrar sesión</button>
+        <p id="status" class="muted"></p>
+    </div>
+
+</div>
+</div>
+
 <script>
-let token="",data={};
-const $=x=>document.getElementById(x);
-const API_URL="https://romario-admin.catalinavallejos63.workers.dev/api/";
-async function api(path,body){const r=await fetch(API_URL+path,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify(body)});let j=await r.json();if(!r.ok)throw Error(j.error||"Error");return j}
-$("login-btn").onclick=async()=>{try{let r=await fetch(API_URL+"login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:$("password").value})});let j=await r.json();if(!r.ok)throw Error("Contraseña incorrecta");token=j.token;data=(await api("get",{})).content;$("login").classList.add("hidden");$("editor").classList.remove("hidden");fill()}catch(e){$("login-error").textContent=e.message}};
-function fill(){$("surprise").value=data.surprise||"";draw()}
-function draw(){ $("songs").innerHTML="";(data.music||[]).forEach((x,i)=>row("songs",x.name,()=>removeItem("music",i)));$("photo-list").innerHTML="";(data.photos||[]).forEach((x,i)=>row("photo-list",x.caption||"Fotografía",()=>removeItem("photos",i)))}
-function row(id,label,fn){let d=document.createElement("div");d.className="item";let s=document.createElement("span");s.textContent=label;let b=document.createElement("button");b.textContent="Eliminar";b.onclick=fn;d.append(s,b);$(id).append(d)}
-async function upload(file,kind,name,caption){if(!file)throw Error("Selecciona un archivo");$("status").textContent="Subiendo archivo…";let encoded=await new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=no;r.readAsDataURL(file)});let result=await api("upload",{filename:file.name,mime:file.type,base64:encoded,kind,name,caption});data=result.content;fill();$("status").textContent="Publicado correctamente. Puede tardar un momento en actualizarse la página."}
-$("upload-voice").onclick=async()=>{try{await upload($("voice").files[0],"dailyAudio","Mi voz","")}catch(e){$("status").textContent=e.message}};
-$("add-song").onclick=async()=>{try{await upload($("song-file").files[0],"music",$("song-name").value||$("song-file").files[0].name,"")}catch(e){$("status").textContent=e.message}};
-$("add-photo").onclick=async()=>{try{await upload($("photo-file").files[0],"photos","",$("photo-caption").value)}catch(e){$("status").textContent=e.message}};
-$("save-surprise").onclick=async()=>{try{let f=$("surprise-file").files[0],extra={surprise:$("surprise").value};if(f){let b=await new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=no;r.readAsDataURL(f)});extra.surpriseAudio=await api("upload",{filename:f.name,mime:f.type,base64:b,kind:"surpriseAudio"}).then(x=>{data=x.content;return data.surpriseAudio})}data={...data,...extra};let r=await api("save",data);data=r.content;$("status").textContent="Sorpresa publicada ♡"}catch(e){$("status").textContent=e.message}};
-async function removeItem(kind,i){try{data[kind].splice(i,1);let r=await api("save",data);data=r.content;draw()}catch(e){$("status").textContent=e.message}}
-$("logout").onclick=()=>{token="";$("editor").classList.add("hidden");$("login").classList.remove("hidden");$("password").value=""};
-</script></body></html>
+let token = "";
+let data = {};
+
+const $ = id => document.getElementById(id);
+
+// Dirección del Worker de Cloudflare
+const API_URL = "https://romario-admin.catalinavallejos63.workers.dev/api/";
+
+// Función para interpretar las respuestas del servidor
+async function readResponse(response) {
+    const text = await response.text();
+
+    let result;
+
+    try {
+        result = JSON.parse(text);
+    } catch {
+        throw new Error(
+            "El servidor no devolvió JSON. Revisa el Worker de Cloudflare."
+        );
+    }
+
+    if (!response.ok) {
+        throw new Error(result.error || "Error en la solicitud");
+    }
+
+    return result;
+}
+
+// Funciones de comunicación con Cloudflare
+async function api(path, body) {
+    const response = await fetch(API_URL + path, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify(body)
+    });
+
+    return await readResponse(response);
+}
+
+// Inicio de sesión
+$("login-btn").onclick = async () => {
+    $("login-error").textContent = "Verificando acceso...";
+
+    try {
+        const response = await fetch(API_URL + "login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                password: $("password").value
+            })
+        });
+
+        const result = await readResponse(response);
+
+        if (!result.token) {
+            throw new Error("El servidor no devolvió el token de sesión.");
+        }
+
+        token = result.token;
+
+        const content = await api("get", {});
+
+        data = content.content || {};
+
+        $("login").classList.add("hidden");
+        $("editor").classList.remove("hidden");
+
+        $("login-error").textContent = "";
+
+        fill();
+
+    } catch (error) {
+        token = "";
+        $("login-error").textContent = error.message;
+    }
+};
+
+// Mostrar información guardada
+function fill() {
+    $("surprise").value = data.surprise || "";
+    draw();
+}
+
+// Mostrar canciones y fotografías
+function draw() {
+    $("songs").innerHTML = "";
+
+    (data.music || []).forEach((item, index) => {
+        row("songs", item.name, () => removeItem("music", index));
+    });
+
+    $("photo-list").innerHTML = "";
+
+    (data.photos || []).forEach((item, index) => {
+        row(
+            "photo-list",
+            item.caption || "Fotografía",
+            () => removeItem("photos", index)
+        );
+    });
+}
+
+// Crear elementos de la lista
+function row(id, label, action) {
+    const div = document.createElement("div");
+    div.className = "item";
+
+    const span = document.createElement("span");
+    span.textContent = label;
+
+    const button = document.createElement("button");
+    button.textContent = "Eliminar";
+    button.onclick = action;
+
+    div.append(span, button);
+
+    $(id).append(div);
+}
+
+// Convertir archivos a Base64
+function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+
+        reader.onload = () => {
+            resolve(reader.result.split(",")[1]);
+        };
+
+        reader.onerror = reject;
+
+        reader.readAsDataURL(file);
+    });
+}
+
+// Subir archivos
+async function upload(file, kind, name, caption) {
+    if (!file) {
+        throw new Error("Selecciona un archivo.");
+    }
+
+    $("status").textContent = "Subiendo archivo...";
+
+    const encoded = await fileToBase64(file);
+
+    const result = await api("upload", {
+        filename: file.name,
+        mime: file.type,
+        base64: encoded,
+        kind,
+        name,
+        caption
+    });
+
+    data = result.content || data;
+
+    fill();
+
+    $("status").textContent =
+        "Publicado correctamente. Puede tardar un momento en actualizarse la página.";
+}
+
+// Subir audio del mensaje diario
+$("upload-voice").onclick = async () => {
+    try {
+        await upload(
+            $("voice").files[0],
+            "dailyAudio",
+            "Mi voz",
+            ""
+        );
+    } catch (error) {
+        $("status").textContent = error.message;
+    }
+};
+
+// Agregar canción
+$("add-song").onclick = async () => {
+    try {
+        const file = $("song-file").files[0];
+
+        if (!file) {
+            throw new Error("Selecciona una canción.");
+        }
+
+        await upload(
+            file,
+            "music",
+            $("song-name").value || file.name,
+            ""
+        );
+
+    } catch (error) {
+        $("status").textContent = error.message;
+    }
+};
+
+// Agregar fotografía
+$("add-photo").onclick = async () => {
+    try {
+        await upload(
+            $("photo-file").files[0],
+            "photos",
+            "",
+            $("photo-caption").value
+        );
+
+    } catch (error) {
+        $("status").textContent = error.message;
+    }
+};
+
+// Guardar sorpresa y carta
+$("save-surprise").onclick = async () => {
+    try {
+        const file = $("surprise-file").files[0];
+
+        const extra = {
+            surprise: $("surprise").value
+        };
+
+        if (file) {
+            const base64 = await fileToBase64(file);
+
+            const result = await api("upload", {
+                filename: file.name,
+                mime: file.type,
+                base64,
+                kind: "surpriseAudio"
+            });
+
+            data = result.content || data;
+            extra.surpriseAudio = data.surpriseAudio;
+        }
+
+        data = {
+            ...data,
+            ...extra
+        };
+
+        const result = await api("save", data);
+
+        data = result.content || data;
+
+        $("status").textContent = "Sorpresa publicada ♡";
+
+    } catch (error) {
+        $("status").textContent = error.message;
+    }
+};
+
+// Eliminar canciones o fotografías
+async function removeItem(kind, index) {
+    try {
+        const updated = {
+            ...data,
+            [kind]: [...(data[kind] || [])]
+        };
+
+        updated[kind].splice(index, 1);
+
+        const result = await api("save", updated);
+
+        data = result.content || updated;
+
+        draw();
+
+        $("status").textContent = "Elemento eliminado.";
+
+    } catch (error) {
+        $("status").textContent = error.message;
+    }
+}
+
+// Cerrar sesión
+$("logout").onclick = () => {
+    token = "";
+
+    $("editor").classList.add("hidden");
+    $("login").classList.remove("hidden");
+
+    $("password").value = "";
+    $("login-error").textContent = "";
+    $("status").textContent = "";
+};
+
+</script>
+
+</body>
+</html>
+
