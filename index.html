@@ -518,10 +518,34 @@ function setAudio(elementId,url){
 }
 
 function getTodayMainImage(date){
- if(!data.mainImage) return "assets/pareja-anime.jpg";
- return isForToday(data.mainImageDate,date)
-  ? data.mainImage
-  : "assets/pareja-anime.jpg";
+
+ const today = todayKey(date);
+
+ // Buscar una imagen dentro de la nueva cola.
+ const images = Array.isArray(data.mainImages)
+  ? data.mainImages
+  : [];
+
+ const scheduledImage = images.find(item =>
+  item &&
+  item.url &&
+  item.date === today
+ );
+
+ if(scheduledImage){
+  return scheduledImage.url;
+ }
+
+ // Compatibilidad con la imagen principal anterior.
+ if(
+  data.mainImage &&
+  isForToday(data.mainImageDate,date)
+ ){
+  return data.mainImage;
+ }
+
+ // Imagen predeterminada.
+ return "assets/pareja-anime.jpg";
 }
 
 function getTodayDailyAudio(date){
