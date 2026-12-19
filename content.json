@@ -175,5 +175,11 @@
     }
   ],
   "mainImageDate": "2027-01-01",
-  "mainImage": "uploads/1797713037711-ce906624-5837-4b36-acfa-67744f40ddfd-Abrazo_bajo_fuegos_artificiales.png"
+  "mainImage": "uploads/1797713037711-ce906624-5837-4b36-acfa-67744f40ddfd-Abrazo_bajo_fuegos_artificiales.png",
+  "mainImages": [
+    {
+      "url": "uploads/1797716448604-507e2a1b-e5ee-4137-8d07-718e6d42fe2e-descarga__1_.jfif",
+      "date": "2027-01-02"
+    }
+  ]
 }
