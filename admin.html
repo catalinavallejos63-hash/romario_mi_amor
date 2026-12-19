@@ -10,8 +10,9 @@
 <script>
 let token="",data={};
 const $=x=>document.getElementById(x);
-async function api(path,body){const r=await fetch("/api/"+path,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify(body)});let j=await r.json();if(!r.ok)throw Error(j.error||"Error");return j}
-$("login-btn").onclick=async()=>{try{let r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:$("password").value})});let j=await r.json();if(!r.ok)throw Error("Contraseña incorrecta");token=j.token;data=(await api("get",{})).content;$("login").classList.add("hidden");$("editor").classList.remove("hidden");fill()}catch(e){$("login-error").textContent=e.message}};
+const API_URL="https://romario-admin.catalinavallejos63.workers.dev/api/";
+async function api(path,body){const r=await fetch(API_URL+path,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify(body)});let j=await r.json();if(!r.ok)throw Error(j.error||"Error");return j}
+$("login-btn").onclick=async()=>{try{let r=await fetch(API_URL+"login",,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:$("password").value})});let j=await r.json();if(!r.ok)throw Error("Contraseña incorrecta");token=j.token;data=(await api("get",{})).content;$("login").classList.add("hidden");$("editor").classList.remove("hidden");fill()}catch(e){$("login-error").textContent=e.message}};
 function fill(){$("surprise").value=data.surprise||"";draw()}
 function draw(){ $("songs").innerHTML="";(data.music||[]).forEach((x,i)=>row("songs",x.name,()=>removeItem("music",i)));$("photo-list").innerHTML="";(data.photos||[]).forEach((x,i)=>row("photo-list",x.caption||"Fotografía",()=>removeItem("photos",i)))}
 function row(id,label,fn){let d=document.createElement("div");d.className="item";let s=document.createElement("span");s.textContent=label;let b=document.createElement("button");b.textContent="Eliminar";b.onclick=fn;d.append(s,b);$(id).append(d)}
