@@ -7,224 +7,203 @@
 <title>Administrar · Romario mi amor</title>
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+  margin:0;padding:22px;background:#100008;color:white;
+  font:16px Arial,sans-serif
 }
-
-body {
-    margin: 0;
-    background: #100008;
-    color: #fff;
-    font: 16px Arial, sans-serif;
-    padding: 22px;
+.wrap{max-width:780px;margin:auto}
+h1,h2,h3{color:#ff9cbd}
+.card{
+  background:#240011;border:1px solid #b52b60;
+  border-radius:16px;padding:18px;margin:16px 0
 }
-
-.wrap {
-    max-width: 780px;
-    margin: auto;
+input,textarea,select{
+  width:100%;padding:11px;margin:7px 0 13px;
+  background:#100008;color:white;border:1px solid #a52a59;
+  border-radius:8px
 }
-
-h1, h2 {
-    color: #ff9cbd;
+textarea{min-height:110px;resize:vertical}
+button{
+  padding:11px 18px;border:1px solid #ff8bb5;
+  border-radius:24px;background:#a9003c;color:white;
+  cursor:pointer;margin:4px
 }
-
-.card {
-    background: #240011;
-    border: 1px solid #b52b60;
-    border-radius: 16px;
-    padding: 18px;
-    margin: 16px 0;
+button:disabled{opacity:.5;cursor:not-allowed}
+.delete{background:#4b1027;border-color:#d65b83}
+.muted,.status{color:#ffd0df;line-height:1.5;overflow-wrap:anywhere}
+.hidden{display:none}
+.item{padding:13px 0;border-bottom:1px solid #643047}
+.item-name{color:#ffb7d0;margin-bottom:8px;overflow-wrap:anywhere}
+audio{display:block;width:100%;margin:10px 0}
+.preview{margin:8px 0 12px}
+.preview img,.item img{
+  max-width:180px;max-height:180px;border-radius:10px;
+  display:block
 }
-
-input, textarea {
-    width: 100%;
-    padding: 11px;
-    margin: 7px 0 13px;
-    background: #100008;
-    color: white;
-    border: 1px solid #a52a59;
-    border-radius: 8px;
-}
-
-textarea {
-    min-height: 110px;
-    resize: vertical;
-}
-
-button {
-    padding: 11px 18px;
-    border: 1px solid #ff8bb5;
-    border-radius: 24px;
-    background: #a9003c;
-    color: white;
-    cursor: pointer;
-    margin: 4px;
-}
-
-button:disabled {
-    opacity: .5;
-    cursor: not-allowed;
-}
-
-.delete {
-    background: #4b1027;
-    border-color: #d65b83;
-}
-
-.muted {
-    color: #ffd0df;
-    line-height: 1.5;
-}
-
-.hidden {
-    display: none;
-}
-
-.item {
-    padding: 13px 0;
-    border-bottom: 1px solid #643047;
-}
-
-.item:last-child {
-    border-bottom: none;
-}
-
-.item-name {
-    color: #ffb7d0;
-    margin-bottom: 8px;
-    overflow-wrap: anywhere;
-}
-
-audio {
-    display: block;
-    width: 100%;
-    margin: 10px 0;
-}
-
-.preview {
-    margin: 8px 0 12px;
-}
-
-.preview img {
-    max-width: 180px;
-    max-height: 180px;
-    border-radius: 10px;
-    display: block;
-}
-
-.status {
-    color: #ffd0df;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-}
-
-.empty {
-    color: #d6aabb;
-    font-size: 14px;
-}
-
-label {
-    display: block;
-    margin-top: 8px;
-}
+label{display:block;margin-top:8px}
+.empty{color:#d6aabb;font-size:14px}
+hr{border:0;border-top:1px solid #643047;margin:20px 0}
 </style>
 </head>
 
 <body>
-
 <div class="wrap">
 
 <h1>Mi espacio privado ♡</h1>
-
 <p class="muted">
-Solo tú administras la página. Desde aquí puedes subir,
-escuchar, reemplazar y eliminar tus audios, canciones y fotografías.
+Desde aquí puedes administrar los mensajes, fotografías,
+canciones, audios y celebraciones de nuestra página.
 </p>
 
 <section id="login" class="card">
-    <h2>Acceso privado</h2>
-    <label for="password">Contraseña</label>
-    <input id="password" type="password" autocomplete="current-password">
-    <button id="login-btn">Entrar</button>
-    <p id="login-error" class="status"></p>
+  <h2>Acceso privado</h2>
+  <label for="password">Contraseña</label>
+  <input id="password" type="password" autocomplete="current-password">
+  <button id="login-btn">Entrar</button>
+  <p id="login-error" class="status"></p>
 </section>
 
 <div id="editor" class="hidden">
 
-    <div class="card">
-        <h2>Audio del mensaje diario</h2>
+  <section class="card">
+    <h2>Mensaje de bienvenida</h2>
+    <label for="welcome-title">Título</label>
+    <input id="welcome-title" placeholder="Feliz Año Nuevo ❤️">
 
-        <p class="muted">Audio publicado actualmente:</p>
-        <div id="current-voice"></div>
+    <label for="welcome-message">Mensaje</label>
+    <textarea id="welcome-message" placeholder="Escribe tu mensaje de bienvenida..."></textarea>
 
-        <label for="voice">Seleccionar nueva grabación</label>
-        <input id="voice" type="file" accept="audio/*">
+    <label for="welcome-signature">Firma</label>
+    <input id="welcome-signature" placeholder="Con amor, Tefita">
 
-        <div id="voice-preview" class="preview"></div>
+    <button id="save-welcome">Guardar bienvenida</button>
+  </section>
 
-        <button id="upload-voice">Publicar o reemplazar mi voz</button>
-    </div>
+  <section class="card">
+    <h2>Mensajes diarios</h2>
+    <p class="muted">Puedes crear mensajes para días específicos. La página pública los mostrará cuando corresponda.</p>
 
-    <div class="card">
-        <h2>Nuestra música</h2>
+    <label for="daily-date">Fecha del mensaje</label>
+    <input id="daily-date" type="date">
 
-        <label for="song-name">Nombre de la canción</label>
-        <input id="song-name" placeholder="Nombre de la canción">
+    <label for="daily-text">Mensaje diario</label>
+    <textarea id="daily-text" placeholder="Escribe un mensaje bonito para Romario..."></textarea>
 
-        <label for="song-file">Seleccionar canción</label>
-        <input id="song-file" type="file" accept="audio/*">
+    <button id="add-daily">Agregar mensaje</button>
 
-        <div id="song-preview" class="preview"></div>
+    <h3>Mensajes guardados</h3>
+    <div id="daily-list"></div>
+  </section>
 
-        <button id="add-song">Agregar canción</button>
+  <section class="card">
+    <h2>Mensajes especiales</h2>
 
-        <h3>Canciones publicadas</h3>
-        <div id="songs"></div>
-    </div>
+    <label for="special-title">Nombre de la celebración</label>
+    <input id="special-title" placeholder="Ejemplo: Nuestro aniversario">
 
-    <div class="card">
-        <h2>Nuestros recuerdos</h2>
+    <label for="special-date">Fecha</label>
+    <input id="special-date" type="date">
 
-        <label for="photo-caption">Descripción de la fotografía</label>
-        <input id="photo-caption" placeholder="Descripción opcional">
+    <label for="special-message">Mensaje especial</label>
+    <textarea id="special-message" placeholder="Escribe el mensaje de esta fecha..."></textarea>
 
-        <label for="photo-file">Seleccionar fotografía</label>
-        <input id="photo-file" type="file" accept="image/*">
+    <label for="special-effect">Efecto visual</label>
+    <select id="special-effect">
+      <option value="normal">Romántico normal</option>
+      <option value="christmas">Navidad</option>
+      <option value="birthday">Cumpleaños</option>
+      <option value="valentines">San Valentín</option>
+      <option value="anniversary">Aniversario</option>
+    </select>
 
-        <div id="photo-preview" class="preview"></div>
+    <button id="add-special">Agregar celebración</button>
 
-        <button id="add-photo">Agregar fotografía</button>
+    <h3>Celebraciones guardadas</h3>
+    <div id="special-list"></div>
+  </section>
 
-        <h3>Fotografías publicadas</h3>
-        <div id="photo-list"></div>
-    </div>
+  <section class="card">
+    <h2>Imagen principal</h2>
+    <p class="muted">Selecciona la fotografía o ilustración que aparecerá como imagen principal.</p>
 
-    <div class="card">
-        <h2>Sorpresa y carta</h2>
+    <div id="main-image-current"></div>
 
-        <label for="surprise">Mensaje de la carta</label>
-        <textarea id="surprise" placeholder="Escribe aquí tu sorpresa..."></textarea>
+    <label for="main-image">Seleccionar imagen</label>
+    <input id="main-image" type="file" accept="image/*">
 
-        <button id="save-surprise">Guardar carta</button>
+    <div id="main-image-preview" class="preview"></div>
 
-        <hr>
+    <button id="upload-main-image">Cambiar imagen principal</button>
+  </section>
 
-        <h3>Audio de la sorpresa</h3>
+  <section class="card">
+    <h2>Audio del mensaje diario</h2>
+    <div id="current-voice"></div>
 
-        <div id="current-surprise-audio"></div>
+    <label for="voice">Seleccionar grabación</label>
+    <input id="voice" type="file" accept="audio/*">
+    <div id="voice-preview" class="preview"></div>
 
-        <label for="surprise-file">Seleccionar audio</label>
-        <input id="surprise-file" type="file" accept="audio/*">
+    <button id="upload-voice">Publicar o reemplazar mi voz</button>
+  </section>
 
-        <div id="surprise-preview" class="preview"></div>
+  <section class="card">
+    <h2>Nuestra música</h2>
 
-        <button id="upload-surprise">Publicar o reemplazar audio</button>
-    </div>
+    <label for="song-name">Nombre de la canción</label>
+    <input id="song-name" placeholder="Nombre de la canción">
 
-    <div class="card">
-        <button id="logout">Cerrar sesión</button>
-        <p id="status" class="status"></p>
-    </div>
+    <label for="song-file">Seleccionar canción</label>
+    <input id="song-file" type="file" accept="audio/*">
+    <div id="song-preview" class="preview"></div>
+
+    <button id="add-song">Agregar canción</button>
+
+    <h3>Canciones publicadas</h3>
+    <div id="songs"></div>
+  </section>
+
+  <section class="card">
+    <h2>Nuestros recuerdos</h2>
+
+    <label for="photo-caption">Descripción de la fotografía</label>
+    <input id="photo-caption" placeholder="Descripción opcional">
+
+    <label for="photo-file">Seleccionar fotografía</label>
+    <input id="photo-file" type="file" accept="image/*">
+    <div id="photo-preview" class="preview"></div>
+
+    <button id="add-photo">Agregar fotografía</button>
+
+    <h3>Fotografías publicadas</h3>
+    <div id="photo-list"></div>
+  </section>
+
+  <section class="card">
+    <h2>Sorpresa y carta</h2>
+
+    <label for="surprise">Mensaje de la carta</label>
+    <textarea id="surprise" placeholder="Escribe aquí tu sorpresa..."></textarea>
+
+    <button id="save-surprise">Guardar carta</button>
+
+    <hr>
+
+    <h3>Audio de la sorpresa</h3>
+    <div id="current-surprise-audio"></div>
+
+    <label for="surprise-file">Seleccionar audio</label>
+    <input id="surprise-file" type="file" accept="audio/*">
+    <div id="surprise-preview" class="preview"></div>
+
+    <button id="upload-surprise">Publicar o reemplazar audio</button>
+  </section>
+
+  <section class="card">
+    <button id="logout">Cerrar sesión</button>
+    <p id="status" class="status"></p>
+  </section>
 
 </div>
 </div>
@@ -232,496 +211,561 @@ escuchar, reemplazar y eliminar tus audios, canciones y fotografías.
 <script>
 let token = "";
 let data = {};
+let editingDaily = -1;
+let editingSpecial = -1;
 
 const $ = id => document.getElementById(id);
 
 const API_URL =
-    "https://romario-admin.catalinavallejos63.workers.dev/api/";
+  "https://romario-admin.catalinavallejos63.workers.dev/api/";
 
-// Convertir respuestas del servidor a JSON
 async function readResponse(response) {
-    const text = await response.text();
+  const text = await response.text();
+  let result;
 
-    let result;
+  try {
+    result = JSON.parse(text);
+  } catch {
+    throw new Error("El servidor no devolvió una respuesta válida.");
+  }
 
-    try {
-        result = JSON.parse(text);
-    } catch {
-        throw new Error(
-            "El servidor no devolvió una respuesta válida. Revisa Cloudflare."
-        );
-    }
+  if (!response.ok) {
+    throw new Error(result.error || "Error en la solicitud.");
+  }
 
-    if (!response.ok) {
-        throw new Error(result.error || "Error en la solicitud.");
-    }
-
-    return result;
+  return result;
 }
 
-// Comunicación con Cloudflare
 async function api(path, body = {}) {
-    const response = await fetch(API_URL + path, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "Authorization": "Bearer " + token
-        },
-        body: JSON.stringify(body)
-    });
+  const response = await fetch(API_URL + path, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + token
+    },
+    body: JSON.stringify(body)
+  });
 
-    return readResponse(response);
+  return readResponse(response);
 }
 
-// Mostrar mensajes
 function status(message) {
-    $("status").textContent = message;
+  $("status").textContent = message;
 }
 
-// Crear URL pública de los archivos
 function assetUrl(path) {
-    if (!path) return "";
-
-    return new URL(path, location.href).href;
+  if (!path) return "";
+  return new URL(path, location.href).href;
 }
 
-// Iniciar sesión
+function escapeText(value) {
+  return String(value || "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+// ACCESO
 $("login-btn").onclick = async () => {
-    $("login-error").textContent = "Verificando acceso...";
+  $("login-error").textContent = "Verificando acceso...";
 
-    try {
-        const response = await fetch(API_URL + "login", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                password: $("password").value
-            })
-        });
-
-        const result = await readResponse(response);
-
-        if (!result.token) {
-            throw new Error("No se recibió el acceso.");
-        }
-
-        token = result.token;
-
-        const content = await api("get");
-
-        data = content.content || {};
-
-        $("login").classList.add("hidden");
-        $("editor").classList.remove("hidden");
-        $("login-error").textContent = "";
-
-        fill();
-
-        status("Sesión iniciada correctamente ♡");
-
-    } catch (error) {
-        token = "";
-        $("login-error").textContent = error.message;
-    }
-};
-
-// Cargar información
-function fill() {
-    $("surprise").value = data.surprise || "";
-
-    draw();
-}
-
-// Crear reproductor de audio
-function audioPlayer(path) {
-    const audio = document.createElement("audio");
-
-    audio.controls = true;
-    audio.preload = "none";
-    audio.src = assetUrl(path);
-
-    return audio;
-}
-
-// Mostrar audio diario publicado
-function drawDailyAudio() {
-    const container = $("current-voice");
-    container.replaceChildren();
-
-    if (!data.dailyAudio) {
-        container.innerHTML =
-            '<p class="empty">Todavía no hay un audio publicado.</p>';
-        return;
-    }
-
-    container.appendChild(audioPlayer(data.dailyAudio));
-
-    const button = document.createElement("button");
-    button.className = "delete";
-    button.textContent = "Eliminar audio publicado";
-
-    button.onclick = () => removeFile(
-        "dailyAudio",
-        data.dailyAudio
-    );
-
-    container.appendChild(button);
-}
-
-// Mostrar audio de la sorpresa
-function drawSurpriseAudio() {
-    const container = $("current-surprise-audio");
-    container.replaceChildren();
-
-    if (!data.surpriseAudio) {
-        container.innerHTML =
-            '<p class="empty">Todavía no hay un audio de sorpresa.</p>';
-        return;
-    }
-
-    container.appendChild(audioPlayer(data.surpriseAudio));
-
-    const button = document.createElement("button");
-    button.className = "delete";
-    button.textContent = "Eliminar audio de sorpresa";
-
-    button.onclick = () => removeFile(
-        "surpriseAudio",
-        data.surpriseAudio
-    );
-
-    container.appendChild(button);
-}
-
-// Mostrar canciones y fotografías
-function draw() {
-    drawDailyAudio();
-    drawSurpriseAudio();
-
-    const songs = $("songs");
-    songs.replaceChildren();
-
-    if (!(data.music || []).length) {
-        songs.innerHTML =
-            '<p class="empty">Todavía no hay canciones publicadas.</p>';
-    }
-
-    (data.music || []).forEach(item => {
-        const div = document.createElement("div");
-        div.className = "item";
-
-        const name = document.createElement("div");
-        name.className = "item-name";
-        name.textContent = item.name || "Canción";
-
-        div.appendChild(name);
-        div.appendChild(audioPlayer(item.url));
-
-        const button = document.createElement("button");
-        button.className = "delete";
-        button.textContent = "Eliminar canción";
-
-        button.onclick = () => removeFile("music", item.url);
-
-        div.appendChild(button);
-        songs.appendChild(div);
+  try {
+    const response = await fetch(API_URL + "login", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({password:$("password").value})
     });
 
-    const photos = $("photo-list");
-    photos.replaceChildren();
+    const result = await readResponse(response);
+    token = result.token;
 
-    if (!(data.photos || []).length) {
-        photos.innerHTML =
-            '<p class="empty">Todavía no hay fotografías publicadas.</p>';
-    }
+    const content = await api("get");
+    data = content.content || {};
 
-    (data.photos || []).forEach(item => {
-        const div = document.createElement("div");
-        div.className = "item";
-
-        const caption = document.createElement("div");
-        caption.className = "item-name";
-        caption.textContent = item.caption || "Fotografía";
-
-        const image = document.createElement("img");
-        image.src = assetUrl(item.url);
-        image.alt = item.caption || "Recuerdo";
-        image.loading = "lazy";
-
-        div.append(caption, image);
-
-        const button = document.createElement("button");
-        button.className = "delete";
-        button.textContent = "Eliminar fotografía";
-
-        button.onclick = () => removeFile("photos", item.url);
-
-        div.appendChild(button);
-        photos.appendChild(div);
-    });
-}
-
-// Vista previa de archivos seleccionados
-function previewFile(inputId, previewId, type) {
-    $(inputId).addEventListener("change", () => {
-        const file = $(inputId).files[0];
-        const container = $(previewId);
-
-        container.replaceChildren();
-
-        if (!file) return;
-
-        if (type === "audio") {
-            const url = URL.createObjectURL(file);
-            const audio = document.createElement("audio");
-
-            audio.controls = true;
-            audio.src = url;
-
-            container.appendChild(audio);
-        }
-
-        if (type === "image") {
-            const url = URL.createObjectURL(file);
-            const image = document.createElement("img");
-
-            image.src = url;
-            image.alt = "Vista previa";
-
-            container.appendChild(image);
-        }
-    });
-}
-
-previewFile("voice", "voice-preview", "audio");
-previewFile("song-file", "song-preview", "audio");
-previewFile("photo-file", "photo-preview", "image");
-previewFile("surprise-file", "surprise-preview", "audio");
-
-// Convertir archivos a Base64
-function fileToBase64(file) {
-    return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-
-        reader.onload = () => {
-            resolve(reader.result.split(",")[1]);
-        };
-
-        reader.onerror = () => {
-            reject(new Error("No se pudo leer el archivo."));
-        };
-
-        reader.readAsDataURL(file);
-    });
-}
-
-// Subir archivos
-async function upload(file, kind, name = "", caption = "") {
-    if (!file) {
-        throw new Error("Selecciona un archivo.");
-    }
-
-    if (file.size > 9 * 1024 * 1024) {
-        throw new Error("El archivo supera el límite aproximado de 9 MB.");
-    }
-
-    status("Preparando archivo...");
-
-    const base64 = await fileToBase64(file);
-
-    status("Subiendo archivo a GitHub...");
-
-    const result = await api("upload", {
-        filename: file.name,
-        mime: file.type,
-        base64,
-        kind,
-        name,
-        caption
-    });
-
-    data = result.content || data;
-
-    fill();
-
-    return result;
-}
-
-// Publicar o reemplazar audio diario
-$("upload-voice").onclick = async () => {
-    const button = $("upload-voice");
-
-    try {
-        button.disabled = true;
-
-        await upload(
-            $("voice").files[0],
-            "dailyAudio",
-            "Mi voz"
-        );
-
-        $("voice").value = "";
-        $("voice-preview").replaceChildren();
-
-        status("Tu audio diario se publicó correctamente ♡");
-
-    } catch (error) {
-        status(error.message);
-    } finally {
-        button.disabled = false;
-    }
-};
-
-// Agregar canción
-$("add-song").onclick = async () => {
-    const button = $("add-song");
-
-    try {
-        button.disabled = true;
-
-        const file = $("song-file").files[0];
-
-        await upload(
-            file,
-            "music",
-            $("song-name").value.trim() || file?.name || ""
-        );
-
-        $("song-name").value = "";
-        $("song-file").value = "";
-        $("song-preview").replaceChildren();
-
-        status("Canción publicada correctamente ♡");
-
-    } catch (error) {
-        status(error.message);
-    } finally {
-        button.disabled = false;
-    }
-};
-
-// Agregar fotografía
-$("add-photo").onclick = async () => {
-    const button = $("add-photo");
-
-    try {
-        button.disabled = true;
-
-        await upload(
-            $("photo-file").files[0],
-            "photos",
-            "",
-            $("photo-caption").value.trim()
-        );
-
-        $("photo-caption").value = "";
-        $("photo-file").value = "";
-        $("photo-preview").replaceChildren();
-
-        status("Fotografía publicada correctamente ♡");
-
-    } catch (error) {
-        status(error.message);
-    } finally {
-        button.disabled = false;
-    }
-};
-
-// Publicar o reemplazar audio de sorpresa
-$("upload-surprise").onclick = async () => {
-    const button = $("upload-surprise");
-
-    try {
-        button.disabled = true;
-
-        await upload(
-            $("surprise-file").files[0],
-            "surpriseAudio",
-            "Audio de sorpresa"
-        );
-
-        $("surprise-file").value = "";
-        $("surprise-preview").replaceChildren();
-
-        status("Audio de sorpresa publicado correctamente ♡");
-
-    } catch (error) {
-        status(error.message);
-    } finally {
-        button.disabled = false;
-    }
-};
-
-// Guardar el texto de la carta
-$("save-surprise").onclick = async () => {
-    const button = $("save-surprise");
-
-    try {
-        button.disabled = true;
-
-        data.surprise = $("surprise").value;
-
-        const result = await api("save", data);
-
-        data = result.content || data;
-
-        status("Carta guardada correctamente ♡");
-
-    } catch (error) {
-        status(error.message);
-    } finally {
-        button.disabled = false;
-    }
-};
-
-// Eliminar archivos del administrador y de GitHub
-async function removeFile(kind, fileUrl) {
-    const messages = {
-        dailyAudio: "¿Quieres eliminar el audio diario?",
-        surpriseAudio: "¿Quieres eliminar el audio de la sorpresa?",
-        music: "¿Quieres eliminar esta canción?",
-        photos: "¿Quieres eliminar esta fotografía?"
-    };
-
-    if (!confirm(messages[kind] || "¿Quieres eliminar este archivo?")) {
-        return;
-    }
-
-    try {
-        status("Eliminando archivo...");
-
-        const result = await api("delete", {
-            kind,
-            fileUrl
-        });
-
-        data = result.content || data;
-
-        fill();
-
-        status("Archivo eliminado correctamente.");
-
-    } catch (error) {
-        status(error.message);
-    }
-}
-
-// Cerrar sesión
-$("logout").onclick = () => {
-    token = "";
-    data = {};
-
-    $("editor").classList.add("hidden");
-    $("login").classList.remove("hidden");
-
-    $("password").value = "";
+    $("login").classList.add("hidden");
+    $("editor").classList.remove("hidden");
     $("login-error").textContent = "";
 
-    status("");
+    fill();
+    status("Sesión iniciada correctamente ♡");
+
+  } catch (error) {
+    token = "";
+    $("login-error").textContent = error.message;
+  }
 };
 
-</script>
+// CARGAR DATOS
+function fill() {
+  $("welcome-title").value = data.welcomeTitle || "";
+  $("welcome-message").value = data.welcomeMessage || "";
+  $("welcome-signature").value = data.welcomeSignature || "";
+  $("surprise").value = data.surprise || "";
 
+  draw();
+}
+
+async function saveData(message) {
+  const result = await api("save", data);
+  data = result.content || data;
+  draw();
+  status(message);
+}
+
+// BIENVENIDA
+$("save-welcome").onclick = async () => {
+  try {
+    data.welcomeTitle = $("welcome-title").value;
+    data.welcomeMessage = $("welcome-message").value;
+    data.welcomeSignature = $("welcome-signature").value;
+
+    await saveData("Mensaje de bienvenida guardado ♡");
+  } catch (error) {
+    status(error.message);
+  }
+};
+
+// MENSAJES DIARIOS
+$("add-daily").onclick = async () => {
+  const date = $("daily-date").value;
+  const message = $("daily-text").value.trim();
+
+  if (!date || !message) {
+    status("Completa la fecha y el mensaje diario.");
+    return;
+  }
+
+  data.dailyMessages = data.dailyMessages || [];
+
+  const item = {date, text:message};
+
+  if (editingDaily >= 0) {
+    data.dailyMessages[editingDaily] = item;
+  } else {
+    data.dailyMessages.push(item);
+  }
+
+  editingDaily = -1;
+  $("daily-date").value = "";
+  $("daily-text").value = "";
+  $("add-daily").textContent = "Agregar mensaje";
+
+  try {
+    await saveData("Mensaje diario guardado ♡");
+  } catch (error) {
+    status(error.message);
+  }
+};
+
+function editDaily(index) {
+  const item = data.dailyMessages[index];
+
+  $("daily-date").value = item.date;
+  $("daily-text").value = item.text;
+  editingDaily = index;
+  $("add-daily").textContent = "Guardar cambios";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function deleteDaily(index) {
+  if (!confirm("¿Eliminar este mensaje diario?")) return;
+
+  data.dailyMessages.splice(index,1);
+
+  try {
+    await saveData("Mensaje diario eliminado.");
+  } catch (error) {
+    status(error.message);
+  }
+}
+
+// MENSAJES ESPECIALES
+$("add-special").onclick = async () => {
+  const title = $("special-title").value.trim();
+  const date = $("special-date").value;
+  const message = $("special-message").value.trim();
+  const effect = $("special-effect").value;
+
+  if (!title || !date || !message) {
+    status("Completa el nombre, la fecha y el mensaje especial.");
+    return;
+  }
+
+  data.specialMessages = data.specialMessages || [];
+
+  const item = {title,date,message,effect};
+
+  if (editingSpecial >= 0) {
+    data.specialMessages[editingSpecial] = item;
+  } else {
+    data.specialMessages.push(item);
+  }
+
+  editingSpecial = -1;
+  $("special-title").value = "";
+  $("special-date").value = "";
+  $("special-message").value = "";
+  $("special-effect").value = "normal";
+  $("add-special").textContent = "Agregar celebración";
+
+  try {
+    await saveData("Celebración guardada correctamente ♡");
+  } catch (error) {
+    status(error.message);
+  }
+};
+
+function editSpecial(index) {
+  const item = data.specialMessages[index];
+
+  $("special-title").value = item.title;
+  $("special-date").value = item.date;
+  $("special-message").value = item.message;
+  $("special-effect").value = item.effect || "normal";
+
+  editingSpecial = index;
+  $("add-special").textContent = "Guardar cambios";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function deleteSpecial(index) {
+  if (!confirm("¿Eliminar esta celebración?")) return;
+
+  data.specialMessages.splice(index,1);
+
+  try {
+    await saveData("Celebración eliminada.");
+  } catch (error) {
+    status(error.message);
+  }
+}
+
+// REPRODUCTORES
+function audioPlayer(path) {
+  const audio = document.createElement("audio");
+  audio.controls = true;
+  audio.preload = "none";
+  audio.src = assetUrl(path);
+  return audio;
+}
+
+function addDeleteButton(container, kind, path, label) {
+  const button = document.createElement("button");
+  button.className = "delete";
+  button.textContent = label;
+  button.onclick = () => removeFile(kind,path);
+  container.appendChild(button);
+}
+
+function drawSingleAudio(containerId, kind, label) {
+  const container = $(containerId);
+  container.replaceChildren();
+
+  if (!data[kind]) {
+    container.textContent = "Todavía no hay un audio publicado.";
+    return;
+  }
+
+  container.appendChild(audioPlayer(data[kind]));
+  addDeleteButton(container,kind,data[kind],label);
+}
+
+// DIBUJAR LISTAS
+function draw() {
+  drawSingleAudio("current-voice","dailyAudio","Eliminar audio diario");
+  drawSingleAudio("current-surprise-audio","surpriseAudio","Eliminar audio de sorpresa");
+
+  // BIENVENIDA Y MENSAJES DIARIOS
+  const daily = $("daily-list");
+  daily.replaceChildren();
+
+  (data.dailyMessages || []).forEach((item,index) => {
+    const div = document.createElement("div");
+    div.className = "item";
+    div.innerHTML =
+      `<div class="item-name">${escapeText(item.date)}</div>
+       <p>${escapeText(item.text)}</p>`;
+
+    const edit = document.createElement("button");
+    edit.textContent = "Editar";
+    edit.onclick = () => editDaily(index);
+
+    const del = document.createElement("button");
+    del.className = "delete";
+    del.textContent = "Eliminar";
+    del.onclick = () => deleteDaily(index);
+
+    div.append(edit,del);
+    daily.appendChild(div);
+  });
+
+  if (!daily.children.length) {
+    daily.innerHTML = '<p class="empty">Todavía no hay mensajes diarios.</p>';
+  }
+
+  // MENSAJES ESPECIALES
+  const specials = $("special-list");
+  specials.replaceChildren();
+
+  (data.specialMessages || []).forEach((item,index) => {
+    const div = document.createElement("div");
+    div.className = "item";
+    div.innerHTML =
+      `<div class="item-name">${escapeText(item.title)}</div>
+       <p>Fecha: ${escapeText(item.date)}</p>
+       <p>${escapeText(item.message)}</p>
+       <p>Efecto: ${escapeText(item.effect)}</p>`;
+
+    const edit = document.createElement("button");
+    edit.textContent = "Editar";
+    edit.onclick = () => editSpecial(index);
+
+    const del = document.createElement("button");
+    del.className = "delete";
+    del.textContent = "Eliminar";
+    del.onclick = () => deleteSpecial(index);
+
+    div.append(edit,del);
+    specials.appendChild(div);
+  });
+
+  if (!specials.children.length) {
+    specials.innerHTML = '<p class="empty">Todavía no hay celebraciones.</p>';
+  }
+
+  // IMAGEN PRINCIPAL
+  const main = $("main-image-current");
+  main.replaceChildren();
+
+  if (data.mainImage) {
+    const image = document.createElement("img");
+    image.src = assetUrl(data.mainImage);
+    image.alt = "Imagen principal";
+    image.className = "preview";
+    main.appendChild(image);
+
+    addDeleteButton(main,"mainImage",data.mainImage,"Eliminar imagen principal");
+  } else {
+    main.textContent = "Todavía no hay imagen principal.";
+  }
+
+  // CANCIONES
+  const songs = $("songs");
+  songs.replaceChildren();
+
+  (data.music || []).forEach(item => {
+    const div = document.createElement("div");
+    div.className = "item";
+
+    const name = document.createElement("div");
+    name.className = "item-name";
+    name.textContent = item.name || "Canción";
+
+    div.append(name,audioPlayer(item.url));
+    addDeleteButton(div,"music",item.url,"Eliminar canción");
+    songs.appendChild(div);
+  });
+
+  if (!songs.children.length) {
+    songs.innerHTML = '<p class="empty">Todavía no hay canciones.</p>';
+  }
+
+  // FOTOGRAFÍAS
+  const photos = $("photo-list");
+  photos.replaceChildren();
+
+  (data.photos || []).forEach(item => {
+    const div = document.createElement("div");
+    div.className = "item";
+
+    const caption = document.createElement("div");
+    caption.className = "item-name";
+    caption.textContent = item.caption || "Fotografía";
+
+    const image = document.createElement("img");
+    image.src = assetUrl(item.url);
+    image.alt = item.caption || "Recuerdo";
+
+    div.append(caption,image);
+    addDeleteButton(div,"photos",item.url,"Eliminar fotografía");
+    photos.appendChild(div);
+  });
+
+  if (!photos.children.length) {
+    photos.innerHTML = '<p class="empty">Todavía no hay fotografías.</p>';
+  }
+}
+
+// VISTA PREVIA
+function previewFile(inputId,previewId,type) {
+  $(inputId).addEventListener("change",() => {
+    const file = $(inputId).files[0];
+    const container = $(previewId);
+    container.replaceChildren();
+
+    if (!file) return;
+
+    const url = URL.createObjectURL(file);
+
+    if (type === "audio") {
+      const audio = document.createElement("audio");
+      audio.controls = true;
+      audio.src = url;
+      container.appendChild(audio);
+    } else {
+      const image = document.createElement("img");
+      image.src = url;
+      image.alt = "Vista previa";
+      container.appendChild(image);
+    }
+  });
+}
+
+previewFile("voice","voice-preview","audio");
+previewFile("song-file","song-preview","audio");
+previewFile("photo-file","photo-preview","image");
+previewFile("surprise-file","surprise-preview","audio");
+previewFile("main-image","main-image-preview","image");
+
+// CONVERTIR ARCHIVOS
+function fileToBase64(file) {
+  return new Promise((resolve,reject) => {
+    const reader = new FileReader();
+
+    reader.onload = () => resolve(reader.result.split(",")[1]);
+    reader.onerror = () => reject(new Error("No se pudo leer el archivo."));
+    reader.readAsDataURL(file);
+  });
+}
+
+// SUBIR ARCHIVOS
+async function upload(file,kind,name="",caption="") {
+  if (!file) throw new Error("Selecciona un archivo.");
+
+  if (file.size > 9 * 1024 * 1024) {
+    throw new Error("El archivo supera el límite aproximado de 9 MB.");
+  }
+
+  status("Preparando archivo...");
+
+  const base64 = await fileToBase64(file);
+  status("Subiendo archivo a GitHub...");
+
+  const result = await api("upload",{
+    filename:file.name,
+    mime:file.type,
+    base64,
+    kind,
+    name,
+    caption
+  });
+
+  data = result.content || data;
+  fill();
+  return result;
+}
+
+// PUBLICAR AUDIOS Y FOTOGRAFÍAS
+async function uploadButton(buttonId,callback) {
+  const button = $(buttonId);
+
+  button.onclick = async () => {
+    try {
+      button.disabled = true;
+      await callback();
+    } catch (error) {
+      status(error.message);
+    } finally {
+      button.disabled = false;
+    }
+  };
+}
+
+uploadButton("upload-voice",async () => {
+  await upload($("voice").files[0],"dailyAudio","Mi voz");
+  $("voice").value = "";
+  $("voice-preview").replaceChildren();
+  status("Audio diario publicado ♡");
+});
+
+uploadButton("add-song",async () => {
+  const file = $("song-file").files[0];
+  await upload(file,"music",$("song-name").value.trim() || file?.name || "");
+  $("song-name").value = "";
+  $("song-file").value = "";
+  $("song-preview").replaceChildren();
+  status("Canción publicada ♡");
+});
+
+uploadButton("add-photo",async () => {
+  await upload(
+    $("photo-file").files[0],
+    "photos",
+    "",
+    $("photo-caption").value.trim()
+  );
+
+  $("photo-caption").value = "";
+  $("photo-file").value = "";
+  $("photo-preview").replaceChildren();
+  status("Fotografía publicada ♡");
+});
+
+uploadButton("upload-surprise",async () => {
+  await upload($("surprise-file").files[0],"surpriseAudio","Audio de sorpresa");
+  $("surprise-file").value = "";
+  $("surprise-preview").replaceChildren();
+  status("Audio de sorpresa publicado ♡");
+});
+
+uploadButton("upload-main-image",async () => {
+  await upload($("main-image").files[0],"mainImage","Imagen principal");
+  $("main-image").value = "";
+  $("main-image-preview").replaceChildren();
+  status("Imagen principal actualizada ♡");
+});
+
+// GUARDAR CARTA
+$("save-surprise").onclick = async () => {
+  try {
+    data.surprise = $("surprise").value;
+    await saveData("Carta guardada correctamente ♡");
+  } catch (error) {
+    status(error.message);
+  }
+};
+
+// ELIMINAR ARCHIVOS
+async function removeFile(kind,fileUrl) {
+  if (!confirm("¿Quieres eliminar este archivo?")) return;
+
+  try {
+    status("Eliminando archivo...");
+
+    const result = await api("delete",{kind,fileUrl});
+    data = result.content || data;
+    fill();
+
+    status("Archivo eliminado correctamente.");
+  } catch (error) {
+    status(error.message);
+  }
+}
+
+// CERRAR SESIÓN
+$("logout").onclick = () => {
+  token = "";
+  data = {};
+
+  $("editor").classList.add("hidden");
+  $("login").classList.remove("hidden");
+  $("password").value = "";
+  $("login-error").textContent = "";
+  status("");
+};
+</script>
 </body>
 </html>
