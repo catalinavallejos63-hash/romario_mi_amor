@@ -1,0 +1,49 @@
+{
+  "startDate": "2027-01-01",
+  "relationshipDate": "2025-06-23",
+  "birthday": "2002-07-12",
+  "messages": [
+    "Hoy quiero recordarte que haces mis días mucho más bonitos. ♡",
+    "Nunca olvides que tu compañía es uno de mis regalos favoritos. ♡",
+    "Me encanta saber que me haces sonreír incluso desde lejos. ♡",
+    "Contigo los momentos sencillos tienen algo especial. ♡",
+    "Gracias por ser parte de mi mundo. Te quiero muchísimo. ♡"
+  ],
+  "specialDates": {
+    "01-01": {
+      "title": "¡Feliz Año Nuevo, mi amor! ♡",
+      "message": "Que este nuevo año esté lleno de amor, alegría y muchos momentos juntos.\\n\\nGracias por estar siempre, por tu apoyo y por hacer mi vida más especial.",
+      "signature": "Te amo hoy y siempre ♡"
+    },
+    "02-14": {
+      "title": "¡Feliz San Valentín! ♡",
+      "message": "Hoy celebro nuestro amor y la suerte de tenerte en mi vida. Gracias por ser tú. Te amo muchísimo. ♡",
+      "signature": "Con todo mi amor ♡"
+    },
+    "03-19": {
+      "title": "¡Feliz Día del Hombre! ♡",
+      "message": "Hoy quiero recordarte lo especial, valioso y maravilloso que eres. Me siento feliz de caminar a tu lado. ♡",
+      "signature": "Te amo ♡"
+    },
+    "06-23": {
+      "title": "¡Feliz aniversario, mi amor! ♡",
+      "message": "Gracias por nuestra historia, por cada recuerdo y por seguir eligiéndonos. ♡",
+      "signature": "Por muchos momentos más ♡"
+    },
+    "07-12": {
+      "title": "¡Feliz cumpleaños, Romario! 🎂",
+      "message": "Hoy cumples {age} años. Deseo que la vida te regale mucha alegría, salud y sueños cumplidos. Te amo. ♡",
+      "signature": "Feliz vida, mi amor ♡"
+    },
+    "12-25": {
+      "title": "¡Feliz Navidad, mi amor! ♡",
+      "message": "Mi deseo más bonito es seguir compartiendo muchos momentos contigo. ♡",
+      "signature": "Te amo hoy y siempre ♡"
+    }
+  },
+  "dailyAudio": "",
+  "music": [],
+  "photos": [],
+  "surprise": "Tengo una sorpresa preparada para ti. Espero que te guste. ♡",
+  "surpriseAudio": ""
+}
