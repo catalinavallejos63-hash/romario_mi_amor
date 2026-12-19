@@ -340,459 +340,453 @@ Te amo hoy, mañana y todos los días. ♡</p>
 let data = {};
 
 const API_CONTENT = "content.json";
+
 const startDate = new Date(2027, 0, 1);
+const relationshipDate = new Date(2025, 5, 23);
 
-let sections = ["daily", "music", "surprise", "memories", "end"];
-let visibleSections = [...sections];
+const sections = [
+ "daily",
+ "music",
+ "surprise",
+ "memories",
+ "end"
+];
 
-function todayKey(date = new Date()) {
-  return date.getFullYear() + "-" +
-    String(date.getMonth() + 1).padStart(2, "0") + "-" +
-    String(date.getDate()).padStart(2, "0");
+function todayKey(date){
+ return date.getFullYear() + "-" +
+  String(date.getMonth()+1).padStart(2,"0") + "-" +
+  String(date.getDate()).padStart(2,"0");
 }
 
-function shortKey(date) {
-  return String(date.getMonth() + 1).padStart(2, "0") + "-" +
-    String(date.getDate()).padStart(2, "0");
+function shortKey(date){
+ return String(date.getMonth()+1).padStart(2,"0") + "-" +
+  String(date.getDate()).padStart(2,"0");
 }
 
-function isScheduledForToday(item, date = new Date()) {
-  return Boolean(item && item.date && item.date === todayKey(date));
+function getAge(date){
+ let age = date.getFullYear() - 2002;
+ const birthday = new Date(date.getFullYear(), 6, 12);
+
+ if(date < birthday) age--;
+
+ return age;
 }
 
-function getTodayItems(items, date = new Date()) {
-  if (!Array.isArray(items)) return [];
-  return items.filter(item => isScheduledForToday(item, date));
+function getYearsTogether(date){
+ let years = date.getFullYear() - 2025;
+
+ const anniversary = new Date(
+  date.getFullYear(), 5, 23
+ );
+
+ if(date < anniversary) years--;
+
+ return Math.max(0, years);
 }
 
-function getAge(date) {
-  let age = date.getFullYear() - 2002;
-  const birthday = new Date(date.getFullYear(), 6, 12);
-  if (date < birthday) age--;
-  return age;
+function getEvent(date){
+ const key = shortKey(date);
+
+ if(key === "07-12"){
+  return {
+   theme:"birthday",
+   title:"¡Feliz cumpleaños, mi amor! 🎂",
+   message:"Hoy celebramos el día en que llegaste al mundo. Deseo que tengas un cumpleaños hermoso. ¡Feliz cumpleaños número " + getAge(date) + "! ♡",
+   signature:"Te mereces todo lo bonito del mundo ♡",
+   effect:"birthday"
+  };
+ }
+
+ if(key === "06-23"){
+  const years = getYearsTogether(date);
+
+  return {
+   theme:"anniversary",
+   title:"¡Feliz aniversario, mi amor! ♡",
+   message:"Hoy celebramos nuestro amor y todo lo que hemos vivido juntos. Ya son " + years + " año(s) compartiendo esta historia. Quiero seguir creando muchos recuerdos contigo.",
+   signature:"Por muchos años más juntos ♡",
+   effect:"anniversary"
+  };
+ }
+
+ if(key === "02-14"){
+  return {
+   theme:"valentine",
+   title:"¡Feliz San Valentín! ❤️",
+   message:"Hoy es un día para celebrar el amor, y yo tengo la suerte de tenerte en mi vida. Gracias por hacerme tan feliz.",
+   signature:"Mi persona favorita siempre serás tú ♡",
+   effect:"valentine"
+  };
+ }
+
+ if(key === "11-19"){
+  return {
+   theme:"normal",
+   title:"¡Feliz Día del Hombre! ♡",
+   message:"Hoy quiero recordarte lo especial que eres para mí. Admiro muchas cosas de ti y deseo que nunca olvides cuánto te quiero.",
+   signature:"Con mucho cariño, para ti ♡",
+   effect:"normal"
+  };
+ }
+
+ if(key === "12-25"){
+  return {
+   theme:"christmas",
+   title:"¡Feliz Navidad, mi amor! 🎄",
+   message:"Mi mejor regalo es tenerte en mi vida. Deseo que esta Navidad esté llena de alegría, amor y momentos bonitos para ti.",
+   signature:"Te mando un abrazo enorme ♡",
+   effect:"christmas"
+  };
+ }
+
+ if(key === "01-01"){
+  return {
+   theme:"normal",
+   title:data.welcomeTitle || "¡Feliz Año Nuevo, mi amor! ♡",
+   message:data.welcomeMessage || "Quiero comenzar este nuevo año recordándote lo mucho que te amo. Deseo que este año esté lleno de momentos bonitos para los dos.",
+   signature:data.welcomeSignature || "Que sigamos escribiendo nuestra historia ♡",
+   effect:"newyear"
+  };
+ }
+
+ return null;
 }
 
-function getYearsTogether(date) {
-  let years = date.getFullYear() - 2025;
-  const anniversary = new Date(date.getFullYear(), 5, 23);
-  if (date < anniversary) years--;
-  return Math.max(0, years);
+function findCustomMessage(date){
+ const list = data.specialMessages || [];
+ const fullDate = todayKey(date);
+ const monthDay = shortKey(date);
+
+ return list.find(item =>
+  item.date === fullDate || item.date === monthDay
+ );
 }
 
-function getEvent(date) {
-  const key = shortKey(date);
+function findDailyMessage(date){
+ const list = data.dailyMessages || [];
+ const fullDate = todayKey(date);
 
-  if (key === "07-12") {
-    return {
-      theme: "birthday",
-      title: "¡Feliz cumpleaños, mi amor! 🎂",
-      message: "Hoy celebramos el día en que llegaste al mundo. Deseo que tengas un cumpleaños hermoso. ¡Feliz cumpleaños número " + getAge(date) + "! ♡",
-      signature: "Te mereces todo lo bonito del mundo ♡",
-      effect: "birthday"
-    };
-  }
+ const exact = list.find(item =>
+  item.date === fullDate
+ );
 
-  if (key === "06-23") {
-    const years = getYearsTogether(date);
-    return {
-      theme: "anniversary",
-      title: "¡Feliz aniversario, mi amor! ♡",
-      message: "Hoy celebramos nuestro amor y todo lo que hemos vivido juntos. Ya son " + years + " año(s) compartiendo esta historia. Quiero seguir creando muchos recuerdos contigo.",
-      signature: "Por muchos años más juntos ♡",
-      effect: "anniversary"
-    };
-  }
+ if(exact) return exact.text || "";
 
-  if (key === "02-14") {
-    return {
-      theme: "valentine",
-      title: "¡Feliz San Valentín! ❤️",
-      message: "Hoy es un día para celebrar el amor, y yo tengo la suerte de tenerte en mi vida. Gracias por hacerme tan feliz.",
-      signature: "Mi persona favorita siempre serás tú ♡",
-      effect: "valentine"
-    };
-  }
+ const oldMessages = data.messages || [];
 
-  if (key === "11-19") {
-    return {
-      theme: "normal",
-      title: "¡Feliz Día del Hombre! ♡",
-      message: "Hoy quiero recordarte lo especial que eres para mí. Admiro muchas cosas de ti y deseo que nunca olvides cuánto te quiero.",
-      signature: "Con mucho cariño, para ti ♡",
-      effect: "normal"
-    };
-  }
-
-  if (key === "12-25") {
-    return {
-      theme: "christmas",
-      title: "¡Feliz Navidad, mi amor! 🎄",
-      message: "Mi mejor regalo es tenerte en mi vida. Deseo que esta Navidad esté llena de alegría, amor y momentos bonitos para ti.",
-      signature: "Te mando un abrazo enorme ♡",
-      effect: "christmas"
-    };
-  }
-
-  if (key === "01-01") {
-    return {
-      theme: "normal",
-      title: data.welcomeTitle || "¡Feliz Año Nuevo, mi amor! ♡",
-      message: data.welcomeMessage || "Quiero comenzar este nuevo año recordándote lo mucho que te amo. Deseo que este año esté lleno de momentos bonitos para los dos.",
-      signature: data.welcomeSignature || "Que sigamos escribiendo nuestra historia ♡",
-      effect: "newyear"
-    };
-  }
-
-  return null;
-}
-
-function findCustomMessage(date) {
-  const list = data.specialMessages || [];
-  const fullDate = todayKey(date);
-  const monthDay = shortKey(date);
-
-  return list.find(item =>
-    item.date === fullDate || item.date === monthDay
+ if(oldMessages.length){
+  const day = Math.floor(
+   (new Date(date.getFullYear(),date.getMonth(),date.getDate()) -
+   startDate) / 86400000
   );
+
+  return oldMessages[((day % oldMessages.length) + oldMessages.length) % oldMessages.length];
+ }
+
+ if(list.length){
+  const day = Math.floor(
+   (new Date(date.getFullYear(),date.getMonth(),date.getDate()) -
+   startDate) / 86400000
+  );
+
+  const item = list[((day % list.length) + list.length) % list.length];
+  return item.text || "";
+ }
+
+ return "Aunque no estemos juntos en este momento, quiero que sepas que siempre estás en mis pensamientos. Te quiero muchísimo. ♡";
 }
 
-function findDailyMessage(date) {
-  const list = data.dailyMessages || [];
-  const fullDate = todayKey(date);
-
-  const exact = list.find(item => item.date === fullDate);
-  if (exact) return exact.text || "";
-
-  const oldMessages = data.messages || [];
-
-  if (oldMessages.length) {
-    const day = Math.floor(
-      (new Date(date.getFullYear(), date.getMonth(), date.getDate()) -
-      startDate) / 86400000
-    );
-
-    return oldMessages[((day % oldMessages.length) + oldMessages.length) % oldMessages.length];
-  }
-
-  if (list.length) {
-    const day = Math.floor(
-      (new Date(date.getFullYear(), date.getMonth(), date.getDate()) -
-      startDate) / 86400000
-    );
-
-    const item = list[((day % list.length) + list.length) % list.length];
-    return item.text || "";
-  }
-
-  return "Aunque no estemos juntos en este momento, quiero que sepas que siempre estás en mis pensamientos. Te quiero muchísimo. ♡";
+// Comprueba si un contenido tiene que mostrarse hoy.
+// Los contenidos antiguos sin fecha se conservan visibles.
+function isForToday(scheduledDate, date){
+ if(!scheduledDate) return true;
+ return scheduledDate === todayKey(date);
 }
 
-function setAudio(elementId, url) {
-  const audio = document.getElementById(elementId);
-  audio.pause();
-  audio.removeAttribute("src");
-  audio.hidden = true;
+function setAudio(elementId,url){
+ const audio = document.getElementById(elementId);
 
-  if (url) {
-    audio.src = url;
-    audio.hidden = false;
-    audio.load();
-  }
+ audio.pause();
+ audio.removeAttribute("src");
+ audio.hidden = true;
+
+ if(url){
+  audio.src = url;
+  audio.hidden = false;
+  audio.load();
+ }
 }
 
-function getScheduledMainImage(date) {
-  const scheduled = getTodayItems(data.mainImages, date);
-  if (scheduled.length) return scheduled[0].url || "";
-
-  // Compatibilidad con el campo anterior, ahora condicionado a su fecha.
-  return isScheduledForToday({ date: data.mainImageDate }, date)
-    ? (data.mainImage || "")
-    : "";
+function getTodayMainImage(date){
+ if(!data.mainImage) return "assets/pareja-anime.jpg";
+ return isForToday(data.mainImageDate,date)
+  ? data.mainImage
+  : "assets/pareja-anime.jpg";
 }
 
-function getScheduledDailyAudio(date) {
-  const scheduled = getTodayItems(data.dailyAudios, date);
-  if (scheduled.length) return scheduled[0].url || "";
-
-  return isScheduledForToday({ date: data.dailyAudioDate }, date)
-    ? (data.dailyAudio || "")
-    : "";
+function getTodayDailyAudio(date){
+ if(!data.dailyAudio) return "";
+ return isForToday(data.dailyAudioDate,date) ? data.dailyAudio : "";
 }
 
-function getScheduledSurprise(date) {
-  const scheduled = getTodayItems(data.surprises, date);
-  if (scheduled.length) return scheduled[0];
+function getTodaySurprise(date){
+ const textIsToday = Boolean(data.surprise) &&
+  isForToday(data.surpriseDate,date);
+ const audioIsToday = Boolean(data.surpriseAudio) &&
+  isForToday(data.surpriseAudioDate,date);
 
-  if (isScheduledForToday({ date: data.surpriseDate }, date)) {
-    return {
-      text: data.surprise || "",
-      audio: isScheduledForToday({ date: data.surpriseAudioDate }, date)
-        ? (data.surpriseAudio || "")
-        : ""
-    };
-  }
-
-  return null;
+ return {
+  text: textIsToday ? data.surprise : "",
+  audio: audioIsToday ? data.surpriseAudio : ""
+ };
 }
 
-function getScheduledSurpriseAudio(date, surprise) {
-  const audios = getTodayItems(data.surpriseAudios, date);
-  if (audios.length) return audios[0].url || "";
-  return surprise && surprise.audio ? surprise.audio : "";
+function getTodayItems(items,date){
+ if(!Array.isArray(items)) return [];
+ return items.filter(item => item && item.url && isForToday(item.date,date));
 }
 
-function render() {
-  const now = new Date();
+function render(){
+ const now = new Date();
 
-  const dateElement = document.getElementById("date");
-  const titleElement = document.getElementById("title");
-  const messageElement = document.getElementById("message");
-  const signatureElement = document.getElementById("signature");
+ const dateElement = document.getElementById("date");
+ const titleElement = document.getElementById("title");
+ const messageElement = document.getElementById("message");
+ const signatureElement = document.getElementById("signature");
 
-  dateElement.textContent = now.toLocaleDateString("es-PE", {
-    day: "numeric",
-    month: "long",
-    year: "numeric"
-  });
+ dateElement.textContent = now.toLocaleDateString("es-PE",{
+  day:"numeric",
+  month:"long",
+  year:"numeric"
+ });
 
-  let event = getEvent(now);
-  const custom = findCustomMessage(now);
+ let event = getEvent(now);
+ const custom = findCustomMessage(now);
 
-  let title = "Un mensajito para ti ♡";
-  let message = "";
-  let signature = "Te amo hoy y siempre ♡";
-  let theme = "normal";
-  let effect = "normal";
+ let title = "Un mensajito para ti ♡";
+ let message = "";
+ let signature = "Te amo hoy y siempre ♡";
+ let theme = "normal";
+ let effect = "normal";
 
-  if (now < startDate) {
-    title = data.welcomeTitle || "¡Feliz Año Nuevo, mi amor! ♡";
-    message = data.welcomeMessage ||
-      "Esta sorpresa está preparada para comenzar el 1 de enero de 2027. Vuelve ese día para abrir tu primer mensajito. ♡";
-    signature = data.welcomeSignature || "Te amo hoy y siempre ♡";
-  } else if (custom) {
-    title = custom.title || title;
-    message = custom.message || "";
-    signature = custom.signature || signature;
-    theme = custom.effect || "normal";
-    effect = custom.effect || "normal";
-  } else if (event) {
-    title = event.title;
-    message = event.message;
-    signature = event.signature;
-    theme = event.theme;
-    effect = event.effect;
-  } else {
-    message = findDailyMessage(now);
-  }
+ if(now < startDate){
+  title = data.welcomeTitle || "¡Feliz Año Nuevo, mi amor! ♡";
+  message = data.welcomeMessage ||
+   "Esta sorpresa está preparada para comenzar el 1 de enero de 2027. Vuelve ese día para abrir tu primer mensajito. ♡";
+  signature = data.welcomeSignature || "Te amo hoy y siempre ♡";
 
-  document.body.dataset.theme = theme;
-  titleElement.textContent = title;
-  messageElement.textContent = message;
-  signatureElement.textContent = signature;
+ }else if(custom){
+  title = custom.title || title;
+  message = custom.message || "";
+  signature = custom.signature || signature;
+  theme = custom.effect || "normal";
+  effect = custom.effect || "normal";
 
-  const mainImage = getScheduledMainImage(now);
-  const art = document.getElementById("main-art");
+ }else if(event){
+  title = event.title;
+  message = event.message;
+  signature = event.signature;
+  theme = event.theme;
+  effect = event.effect;
 
-  if (mainImage) {
-    art.style.backgroundImage = 'url("' + mainImage + '")';
-  } else {
-    art.style.backgroundImage = 'url("assets/pareja-anime.jpg")';
-  }
+ }else{
+  message = findDailyMessage(now);
+ }
 
-  const dailyAudio = getScheduledDailyAudio(now);
-  setAudio("voice", dailyAudio);
+ document.body.dataset.theme = theme;
+ titleElement.textContent = title;
+ messageElement.textContent = message;
+ signatureElement.textContent = signature;
 
-  const surprise = getScheduledSurprise(now);
-  document.getElementById("surprise-text").textContent =
-    surprise && surprise.text ? surprise.text : "";
-  setAudio("surprise-audio", getScheduledSurpriseAudio(now, surprise));
+ // Imagen principal: solo aparece en su fecha programada.
+ const mainImage = getTodayMainImage(now);
+ document.getElementById("main-art").style.backgroundImage =
+  'url("' + mainImage + '")';
 
-  const todayMusic = getTodayItems(data.music, now);
-  const todayPhotos = getTodayItems(data.photos, now);
+ // Audio del mensaje diario.
+ setAudio("voice",getTodayDailyAudio(now));
 
-  renderMusic(todayMusic);
-  renderPhotos(todayPhotos);
+ // Carta y audio de sorpresa.
+ const surprise = getTodaySurprise(now);
+ document.getElementById("surprise-text").textContent =
+  surprise.text || "Hoy no hay una sorpresa programada. Vuelve otro día, mi amor. ♡";
+ setAudio("surprise-audio",surprise.audio);
 
-  // Las secciones sin contenido programado no se muestran ese día.
-  visibleSections = ["daily"];
-  if (todayMusic.length) visibleSections.push("music");
-  if (surprise && (surprise.text || getScheduledSurpriseAudio(now, surprise))) {
-    visibleSections.push("surprise");
-  }
-  if (todayPhotos.length) visibleSections.push("memories");
-  visibleSections.push("end");
+ // Música y fotografías programadas para hoy.
+ renderMusic(getTodayItems(data.music,now));
+ renderPhotos(getTodayItems(data.photos,now));
 
-  updateNavigation();
-  show("daily");
-  startEffects(effect);
+ startEffects(effect);
 }
 
-function renderMusic(music) {
-  const list = document.getElementById("music-list");
-  const empty = document.getElementById("music-empty");
+function renderMusic(music){
+ const list = document.getElementById("music-list");
+ const empty = document.getElementById("music-empty");
 
-  list.innerHTML = "";
+ list.innerHTML = "";
 
-  music.forEach(item => {
-    if (!item.url) return;
+ music.forEach(item=>{
+  if(!item.url) return;
 
-    const container = document.createElement("div");
-    const name = document.createElement("p");
-    const audio = document.createElement("audio");
+  const container = document.createElement("div");
+  const name = document.createElement("p");
+  const audio = document.createElement("audio");
 
-    name.textContent = item.name || "Nuestra canción";
-    audio.controls = true;
-    audio.src = item.url;
+  name.textContent = item.name || "Nuestra canción";
+  audio.controls = true;
+  audio.preload = "none";
+  audio.src = item.url;
 
-    container.append(name, audio);
-    list.append(container);
-  });
+  container.append(name,audio);
+  list.append(container);
+ });
 
-  empty.hidden = music.length > 0;
+ empty.hidden = music.length > 0;
+ if(!music.length){
+  empty.textContent = "Hoy no hay canciones programadas. ♡";
+ }
 }
 
-function renderPhotos(photos) {
-  const container = document.getElementById("photos");
-  const empty = document.getElementById("photos-empty");
+function renderPhotos(photos){
+ const container = document.getElementById("photos");
+ const empty = document.getElementById("photos-empty");
 
-  container.innerHTML = "";
+ container.innerHTML = "";
 
-  photos.forEach(item => {
-    if (!item.url) return;
+ photos.forEach(item=>{
+  if(!item.url) return;
 
-    const img = document.createElement("img");
-    img.src = item.url;
-    img.alt = item.caption || "Nuestro recuerdo";
-    img.loading = "lazy";
+  const img = document.createElement("img");
+  img.src = item.url;
+  img.alt = item.caption || "Nuestro recuerdo";
+  img.loading = "lazy";
 
-    container.append(img);
-  });
+  container.append(img);
+ });
 
-  empty.hidden = photos.length > 0;
+ empty.hidden = photos.length > 0;
+ if(!photos.length){
+  empty.textContent = "Hoy no hay recuerdos programados. Pronto habrá más momentos para compartir. ♡";
+ }
 }
 
-function updateNavigation() {
-  const musicPanel = document.getElementById("music");
-  const surprisePanel = document.getElementById("surprise");
-  const memoriesPanel = document.getElementById("memories");
+function show(id){
+ sections.forEach(section=>{
+  const element = document.getElementById(section);
 
-  musicPanel.hidden = !visibleSections.includes("music");
-  surprisePanel.hidden = !visibleSections.includes("surprise");
-  memoriesPanel.hidden = !visibleSections.includes("memories");
+  element.style.display =
+   section === id
+    ? (section === "daily" ? "grid" : "block")
+    : "none";
+ });
 
-  const dots = document.getElementById("dots");
-  dots.innerHTML = "";
+ const index = sections.indexOf(id);
 
-  visibleSections.forEach((section, index) => {
-    const dot = document.createElement("span");
-    if (index === 0) dot.classList.add("on");
-    dots.append(dot);
-  });
+ document.querySelectorAll("#dots span").forEach((dot,i)=>{
+  dot.classList.toggle("on",i <= index);
+ });
+
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function show(id) {
-  visibleSections.forEach(section => {
-    const element = document.getElementById(section);
-    if (!element) return;
+document.getElementById("next").onclick = ()=>{
+ show("music");
+};
 
-    element.style.display =
-      section === id
-        ? (section === "daily" ? "grid" : "block")
-        : "none";
-  });
-
-  const index = visibleSections.indexOf(id);
-
-  document.querySelectorAll("#dots span").forEach((dot, i) => {
-    dot.classList.toggle("on", i <= index);
-  });
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function showNext(currentId) {
-  const index = visibleSections.indexOf(currentId);
-  const nextSection = visibleSections[index + 1];
-  if (nextSection) show(nextSection);
-}
-
-document.getElementById("next").onclick = () => showNext("daily");
-
-document.querySelectorAll("[data-next]").forEach(button => {
-  button.onclick = () => showNext(button.closest(".panel").id);
+document.querySelectorAll("[data-next]").forEach(button=>{
+ button.onclick = ()=>show(button.dataset.next);
 });
 
-document.getElementById("again").onclick = () => show("daily");
+document.getElementById("again").onclick = ()=>{
+ show("daily");
+};
 
 let effectTimer = null;
 
-function startEffects(effect) {
-  if (effectTimer) clearInterval(effectTimer);
-  effectTimer = null;
+function startEffects(effect){
+ if(effectTimer) clearInterval(effectTimer);
 
-  if (effect === "birthday") {
-    effectTimer = setInterval(() => {
-      createSparkle(["🎉", "🎂", "🎈", "✨", "💛"]);
-    }, 350);
-  } else if (effect === "christmas") {
-    effectTimer = setInterval(() => {
-      createSparkle(["❄", "🎄", "✨", "⭐", "🎁"]);
-    }, 450);
-  } else if (effect === "anniversary") {
-    effectTimer = setInterval(() => {
-      createSparkle(["✨", "⭐", "💛", "🌹"]);
-    }, 450);
-  } else if (effect === "valentine") {
-    effectTimer = setInterval(() => {
-      createSparkle(["❤️", "💕", "💗", "🌹"]);
-    }, 450);
-  } else if (effect === "newyear") {
-    effectTimer = setInterval(() => {
-      createSparkle(["🎆", "✨", "🎇", "💛"]);
-    }, 350);
-  }
+ effectTimer = null;
+
+ if(effect === "birthday"){
+  effectTimer = setInterval(()=>{
+   createSparkle(["🎉","🎂","🎈","✨","💛"]);
+  },350);
+
+ }else if(effect === "christmas"){
+  effectTimer = setInterval(()=>{
+   createSparkle(["❄","🎄","✨","⭐","🎁"]);
+  },450);
+
+ }else if(effect === "anniversary"){
+  effectTimer = setInterval(()=>{
+   createSparkle(["✨","⭐","💛","🌹"]);
+  },450);
+
+ }else if(effect === "valentine"){
+  effectTimer = setInterval(()=>{
+   createSparkle(["❤️","💕","💗","🌹"]);
+  },450);
+
+ }else if(effect === "newyear"){
+  effectTimer = setInterval(()=>{
+   createSparkle(["🎆","✨","🎇","💛"]);
+  },350);
+ }
 }
 
-function createSparkle(symbols) {
-  const item = document.createElement("span");
-  item.className = "sparkle";
-  item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-  item.style.left = Math.random() * 100 + "vw";
-  item.style.fontSize = (18 + Math.random() * 20) + "px";
-  item.style.animationDuration = (4 + Math.random() * 4) + "s";
-  document.body.append(item);
-  setTimeout(() => item.remove(), 9000);
+function createSparkle(symbols){
+ const item = document.createElement("span");
+
+ item.className = "sparkle";
+ item.textContent = symbols[
+  Math.floor(Math.random()*symbols.length)
+ ];
+
+ item.style.left = Math.random()*100 + "vw";
+ item.style.fontSize = (18 + Math.random()*20) + "px";
+ item.style.animationDuration = (4 + Math.random()*4) + "s";
+
+ document.body.append(item);
+
+ setTimeout(()=>item.remove(),9000);
 }
 
-function heart() {
-  const h = document.createElement("span");
-  h.className = "heart";
-  h.textContent = Math.random() > .5 ? "♥" : "♡";
-  h.style.left = Math.random() * 100 + "vw";
-  h.style.fontSize = (15 + Math.random() * 24) + "px";
-  h.style.animationDuration = (7 + Math.random() * 7) + "s";
-  document.body.append(h);
-  setTimeout(() => h.remove(), 15000);
+function heart(){
+ const h = document.createElement("span");
+
+ h.className = "heart";
+ h.textContent = Math.random() > .5 ? "♥" : "♡";
+ h.style.left = Math.random()*100 + "vw";
+ h.style.fontSize = (15 + Math.random()*24) + "px";
+ h.style.animationDuration = (7 + Math.random()*7) + "s";
+
+ document.body.append(h);
+
+ setTimeout(()=>h.remove(),15000);
 }
 
-async function load() {
-  try {
-    const response = await fetch(API_CONTENT + "?" + Date.now(), {
-      cache: "no-store"
-    });
+async function load(){
+ try{
+  const response = await fetch(API_CONTENT + "?" + Date.now(),{
+   cache:"no-store"
+  });
 
-    if (!response.ok) throw new Error("No se pudo cargar el contenido");
-    data = await response.json();
-  } catch (error) {
-    console.error("Error al cargar el contenido:", error);
-    data = {};
-  }
+  if(!response.ok) throw new Error("No se pudo cargar el contenido");
 
-  render();
+  data = await response.json();
+
+ }catch(error){
+  console.error("Error al cargar el contenido:",error);
+  data = {};
+ }
+
+ render();
 }
 
-setInterval(heart, 650);
-load();
+setInterval(heart,650);
+
+load().then(()=>show("daily"));
 </script>
 
 </body>
