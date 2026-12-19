@@ -1,0 +1,9 @@
+name = "romario-mi-amor-api"
+main = "index.js"
+compatibility_date = "2026-12-19"
+
+[vars]
+GITHUB_OWNER = "TU_USUARIO_GITHUB"
+GITHUB_REPO = "TU_REPOSITORIO"
+GITHUB_BRANCH = "main"
+SITE_ORIGIN = "https://TU_USUARIO_GITHUB.github.io"
